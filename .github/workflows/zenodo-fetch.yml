@@ -3,29 +3,31 @@ on:
   workflow_dispatch:
     inputs:
       record_id:
-        description: "zenodo record id"
         required: true
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: List record files
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Fetch from zenodo
         run: |
-          curl -sS -H "Authorization: Bearer ${{ secrets.ZENODO_TOKEN }}" "https://zenodo.org/api/records/${{ inputs.record_id }}" > rec.json
-          cat rec.json | head -c 2000
-          FILES=$(jq -r '.files[].links.self' rec.json)
-          KEYS=$(jq -r '.files[].key' rec.json)
-          echo "keys: $KEYS"
-          i=0
-          for u in $FILES; do
-            k=$(echo "$KEYS" | sed -n "$((i+1))p")
-            curl -sS -L -H "Authorization: Bearer ${{ secrets.ZENODO_TOKEN }}" -o "$k" "$u"
-            i=$((i+1))
-          done
-          ls -la
-      - name: Commit fetched files
-        uses: EndBug/add-and-commit@v9
-        with:
-          add: " -- ."
-          message: "zenodo fetch record ${{ inputs.record_id }}"
-          default_author: github_actions
+          curl -sS -w "HTTP:%{http_code}\n" -H "Authorization: Bearer $ZT" "https://zenodo.org/api/records/${{ inputs.record_id }}" -o rec.json || true
+          head -c 1500 rec.json || true
+          jq -r '.files[] | "\(.key)\t\(.links.self)"' rec.json > list.tsv || echo "JQ_FAIL: $(head -c 300 rec.json)" > list.tsv
+          while IFS=$'\t' read -r k u; do
+            echo "downloading $k"
+            curl -sS -L -w "HTTP:%{http_code} size:%{size_download}\n" -H "Authorization: Bearer $ZT" -o "zen-fetch/$k" "$u" || true
+          done < list.tsv
+          ls -la zen-fetch/ 2>/dev/null || true
+        env:
+          ZT: ${{ secrets.ZENODO_TOKEN }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p zen-fetch; git add zen-fetch rec.json 2>/dev/null || git add -A
+          git commit -m "zenodo fetch record ${{ inputs.record_id }}" -m "ref: proxy fetch" || echo "nothing to commit"
+          git push || echo "PUSH_FAIL"
