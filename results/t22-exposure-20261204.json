@@ -1,0 +1,184 @@
+{
+ "label": "T22-20261204",
+ "total_probed": 66,
+ "exposure_count": 22,
+ "note": "zero-handshake endpoints, T0 anon_rate 36.45% baseline; disclosure sequence pending per-endpoint address verification",
+ "endpoints": [
+  {
+   "url": "https://1alexander.ai/ai-visibility-tracker/api/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:02Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://alexeysound.ae/agent.php",
+   "status": 200,
+   "ts": "2026-12-04T07:30:02Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://apexai.academy/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:02Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://app.inside.ad/api/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:05Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://ase.academy/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:05Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://begad.ae/api/agent/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:06Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://compare.ac/api/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:07Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://easyvoice.ae/api/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:07Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://employerofrecord.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:07Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://fenlight.waggle.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:19Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://genosys.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:19Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://mcp.datadubai.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:19Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://mcp.getle.ad/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:21Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://mcp.grovisor.ae/",
+   "status": 200,
+   "ts": "2026-12-04T07:30:21Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://mrk.ae/api/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:24Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://prices.brainy.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:34Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://prices.brainy.ae/mcp/v2",
+   "status": 200,
+   "ts": "2026-12-04T07:30:34Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://tax.brainy.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:34Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://tipline.brainy.ae/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:36Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://vera.waggle.ae/v1/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:36Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://www.almostimpossible.agency/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:36Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  },
+  {
+   "url": "https://www.hood.ag/api/mcp",
+   "status": 200,
+   "ts": "2026-12-04T07:30:37Z",
+   "sid": false,
+   "v2": "no-session-binding(exposure,MAY)",
+   "v4": "n/a"
+  }
+ ]
+}
