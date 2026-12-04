@@ -12,22 +12,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: Fetch from zenodo
-        run: |
-          curl -sS -w "HTTP:%{http_code}\n" -H "Authorization: Bearer $ZT" "https://zenodo.org/api/records/${{ inputs.record_id }}" -o rec.json || true
-          head -c 1500 rec.json || true
-          jq -r '.files[] | "\(.key)\t\(.links.self)"' rec.json > list.tsv || echo "JQ_FAIL: $(head -c 300 rec.json)" > list.tsv
-          while IFS=$'\t' read -r k u; do
-            echo "downloading $k"
-            curl -sS -L -w "HTTP:%{http_code} size:%{size_download}\n" -H "Authorization: Bearer $ZT" -o "zen-fetch/$k" "$u" || true
-          done < list.tsv
-          ls -la zen-fetch/ 2>/dev/null || true
+      - name: Fetch (fail-fast, no swallowing)
         env:
           ZT: ${{ secrets.ZENODO_TOKEN }}
-      - name: Commit
         run: |
+          set -euo pipefail
+          mkdir -p zen-fetch
+          curl -fsS -H "Authorization: Bearer $ZT" "https://zenodo.org/api/records/${{ inputs.record_id }}" -o rec.json
+          jq -r '.files[] | "\(.key)\t\(.links.self)"' rec.json > list.tsv
+          test -s list.tsv || { echo "NO FILES"; exit 1; }
+          while IFS=$'\t' read -r k u; do
+            echo "downloading $k"
+            curl -fSL --retry 3 -H "Authorization: Bearer $ZT" -o "zen-fetch/$k" "$u"
+            test -s "zen-fetch/$k" || { echo "EMPTY DOWNLOAD: $k"; exit 1; }
+          done < list.tsv
+          ls -la zen-fetch/
+          echo "ARTIFACT_ASSERT=PASS"
+      - name: Assert artifacts then commit
+        run: |
+          set -euo pipefail
+          test -n "$(ls -A zen-fetch 2>/dev/null)" || { echo "NO ARTIFACTS - ABORT"; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p zen-fetch; git add zen-fetch rec.json 2>/dev/null || git add -A
-          git commit -m "zenodo fetch record ${{ inputs.record_id }}" -m "ref: proxy fetch" || echo "nothing to commit"
-          git push || echo "PUSH_FAIL"
+          git add zen-fetch
+          git commit -m "zenodo fetch record ${{ inputs.record_id }} (artifact-verified)"
+          git push
